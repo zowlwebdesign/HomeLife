@@ -110,7 +110,7 @@ const Distribuidores = () => {
 
         <div className="distribuidores-info-card">
           <h3>Información para distribuidores</h3>
-          <p>Nuestros distribuidores son parte clave de nuestro crecimiento. Te acompañamos en cada paso para que comercialices nuestros productos con éxito.</p>
+          <p>El desarrollo de nuestros distribuidores es parte clave de nuestro compromiso, te acompañamos en cada paso para que comercialicen nuestros productos con éxito.</p>
           <div className="contacto-distribuidor">
             <h4>Contacto directo</h4>
             <p><span>📧</span> gerencia@homemedicalgroup.com</p>
@@ -120,7 +120,7 @@ const Distribuidores = () => {
             <ul>
               <li>Catálogo completo de productos certificados</li>
               <li>Soporte y asesoría continua</li>
-              <li>Material promocional incluido</li>
+              <li>Costos competitivos y altos márgenes de rentabilidad</li>
               <li>Descuentos por volumen</li>
             </ul>
           </div>

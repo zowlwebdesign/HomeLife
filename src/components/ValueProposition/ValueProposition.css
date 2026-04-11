@@ -1,7 +1,23 @@
 .value-section {
   padding: 80px 20px;
-  background: transparent;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(0, 50, 80, 0.15) 50%,
+    transparent 100%);
   width: 100%;
+  position: relative;
+}
+
+.value-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.08) 0%,
+    rgba(0, 217, 217, 0.02) 25%,
+    transparent 50%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .value-container {
@@ -21,16 +37,40 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
+  position: relative;
+  z-index: 1;
 }
 
 .value-card {
-  background: var(--glass-bg);
+  background: linear-gradient(135deg,
+    rgba(15, 31, 53, 0.7) 0%,
+    rgba(15, 31, 53, 0.5) 50%,
+    rgba(10, 22, 40, 0.7) 100%);
   backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
   padding: 40px 30px;
   text-align: center;
   transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.12) 0%,
+    rgba(0, 217, 217, 0.04) 35%,
+    transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.value-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .value-card:hover {

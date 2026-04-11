@@ -1,8 +1,26 @@
 /* Estilos generales */
 .blog-page {
-  background: var(--deep-space);
+  background: linear-gradient(180deg,
+    var(--deep-space) 0%,
+    rgba(15, 31, 53, 0.8) 40%,
+    rgba(0, 50, 80, 0.2) 50%,
+    rgba(15, 31, 53, 0.8) 60%,
+    var(--deep-space) 100%);
   min-height: 100vh;
   color: var(--text-primary);
+  position: relative;
+}
+
+.blog-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.06) 0%,
+    rgba(0, 217, 217, 0.02) 30%,
+    transparent 60%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .container {
@@ -11,6 +29,8 @@
   margin: 0 auto;
   padding: 0 20px;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1;
 }
 
 /* Hero del Blog */
@@ -153,7 +173,6 @@
 .section-title {
   font-size: 2rem;
   font-weight: 700;
-  margin-bottom: 40px;
   color: var(--text-primary);
 }
 

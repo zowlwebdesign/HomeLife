@@ -107,7 +107,7 @@ const Header = () => {
                   ref={searchInputRef}
                   type="text"
                   className="header-search-input"
-                  placeholder="Buscar equipos médicos..."
+                  placeholder="Buscar dispositivos médicos..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -191,7 +191,7 @@ const Header = () => {
                 <rect x="2" y="7" width="20" height="14" rx="2" />
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
               </svg>
-              Productos
+              Tienda
             </Link>
             <Link to="/nosotros" className="nav-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -218,17 +218,11 @@ const Header = () => {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
-              Registra equipo
+              Registra dispositivo
             </Link>
           </div>
 
           <div className="nav-meta">
-            <div className="trust-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              INVIMA
-            </div>
             <div className="trust-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="22 11.08 12 14.01 9 11.01" />
@@ -256,7 +250,7 @@ const Header = () => {
               <rect x="2" y="7" width="20" height="14" rx="2" />
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
             </svg>
-            Productos
+            Tienda
           </Link>
           <Link to="/nosotros" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -283,7 +277,7 @@ const Header = () => {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
-            Registra equipo
+            Registra dispositivo
           </Link>
 
           <div className="mobile-actions-divider"></div>
@@ -306,12 +300,6 @@ const Header = () => {
           </Link>
           
           <div className="mobile-trust-badges">
-            <div className="trust-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              INVIMA
-            </div>
             <div className="trust-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="22 11.08 12 14.01 9 11.01" />

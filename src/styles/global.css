@@ -1,11 +1,12 @@
 :root {
-  --deep-space: #050a14;
-  --navy-900: #0a1628;
+  --deep-space: #14213d;
+  --navy-900: #14213d;
   --navy-800: #0f1f35;
   --navy-700: #152a45;
   --cyan-400: #00d9d9;
   --cyan-500: #01c5c4;
   --cyan-600: #00a8a8;
+  --cyan-light: #2ae8ff;
   --cyan-glow: rgba(1, 197, 196, 0.4);
   --glass-bg: rgba(15, 31, 53, 0.65);
   --glass-border: rgba(0, 217, 217, 0.08);
@@ -37,11 +38,39 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: var(--deep-space);
+  background: linear-gradient(180deg, 
+    var(--deep-space) 0%,
+    var(--navy-900) 35%,
+    var(--navy-800) 50%,
+    var(--navy-900) 65%,
+    var(--deep-space) 100%),
+    linear-gradient(90deg,
+    var(--navy-900) 0%,
+    var(--navy-800) 50%,
+    var(--navy-900) 100%);
+  background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.12) 0%,
+    rgba(0, 217, 217, 0.06) 20%,
+    rgba(0, 217, 217, 0.02) 40%,
+    transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Scrollbar personalizada */
@@ -63,6 +92,7 @@ body {
 .main-content {
   width: 100%;
   position: relative;
+  z-index: 1;
   /* Eliminado max-width y margin: 0 auto para permitir diseño full-bleed */
 }
 
@@ -75,4 +105,4 @@ body {
   body {
     padding-top: 100px;
   }
-}
+}

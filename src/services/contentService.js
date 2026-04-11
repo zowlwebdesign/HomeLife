@@ -72,7 +72,7 @@ export const getTestimonials = async () => {
     })(),
     rating: item.acf?.cantidad_estrellas || 5,
     avatar: item.yoast_head_json?.og_image?.[0]?.url || 'https://randomuser.me/api/portraits/lego/1.jpg',
-    source: item.acf?.red_social || 'HomeLife',
+    source: item.acf?.red_social || 'Youtube',
   }));
 };
 

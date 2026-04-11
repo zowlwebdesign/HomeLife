@@ -18,7 +18,7 @@ const Footer = () => {
   }, []);
 
   const direccion = ajustes?.direccion || "Bogotá, Colombia";
-  const telefono = ajustes?.telefono || "+57 300 123 4567";
+  const telefono = ajustes?.telefono || "+57 316 8811431";
   const email = ajustes?.email || "info@homelife.com.co";
   const facebook = ajustes?.facebook || "https://facebook.com/homelifecol";
   const instagram = ajustes?.instagram || "https://instagram.com/homelifecol";
@@ -40,23 +40,17 @@ const Footer = () => {
           <div className="footer-certs">
             <div className="cert-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              INVIMA
-            </div>
-            <div className="cert-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              ISO 9001
+              ISO 13485
             </div>
             <div className="cert-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M9 12l2 2 4-4" />
                 <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
               </svg>
-              Garantía Oficial
+              Garantía Extendida
             </div>
           </div>
         </div>

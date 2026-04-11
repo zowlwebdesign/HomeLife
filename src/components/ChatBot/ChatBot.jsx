@@ -10,17 +10,17 @@ import './ChatBot.css';
 
 // ─── Mapa de menú principal ───────────────────────────────────────────────────
 const MAIN_MENU = [
-  { label: '🛒 Productos',        section: 'productos',               icon: '🛒' },
-  { label: '💳 Comprar / Pagar',  section: 'compra-pago',             icon: '💳' },
-  { label: '🛡️ Garantía',        section: 'garantía-soporte',        icon: '🛡️' },
-  { label: '👤 Mi Cuenta',        section: 'cuenta-auth',             icon: '👤' },
-  { label: '📦 Pedidos y Envío',  section: 'compra-pago',             icon: '📦', filter: 'envío' },
-  { label: '🔧 Mantenimiento',    section: 'cuidado-uso',             icon: '🔧' },
-  { label: '💼 Distribuidores',   section: 'negocio-distribuidores',  icon: '💼' },
-  { label: '✏️ Registrar Equipo', section: 'registro-equipo',         icon: '✏️' },
-  { label: '📝 Blog',             section: 'blog-info',               icon: '📝' },
-  { label: '⚖️ Políticas',        section: 'políticas-legal',         icon: '⚖️' },
-  { label: '💬 Contactar',        action: 'whatsapp',                 icon: '💬' },
+  { label: 'Productos',        section: 'productos' },
+  { label: 'Comprar / Pagar',  section: 'compra-pago' },
+  { label: 'Garantía',         section: 'garantía-soporte' },
+  { label: 'Mi Cuenta',        section: 'cuenta-auth' },
+  { label: 'Pedidos y Envío',  section: 'compra-pago',             filter: 'envío' },
+  { label: 'Mantenimiento',    section: 'cuidado-uso' },
+  { label: 'Distribuidores',   section: 'negocio-distribuidores' },
+  { label: 'Registrar Equipo', section: 'registro-equipo' },
+  { label: 'Blog',             section: 'blog-info' },
+  { label: 'Políticas',        section: 'políticas-legal' },
+  { label: 'Contactar',        action: 'whatsapp' },
 ];
 
 // Normaliza texto eliminando acentos y pasando a minúsculas
@@ -45,7 +45,7 @@ const ChatBot = () => {
   const makeWelcome = () => ({
     id: 1,
     type: 'bot',
-    text: '¡Hola! Soy el asistente virtual de HomeLife 🏥\n\n¿En qué te puedo ayudar hoy?',
+    text: '¡Hola! Soy Homi, el asistente virtual de HomeLife\n\n¿En qué te puedo ayudar hoy?',
     timestamp: new Date(),
     hasMainMenu: true,
   });
@@ -209,7 +209,7 @@ const ChatBot = () => {
         });
       } else {
         pushBotMessage({
-          text: 'No encontré una respuesta exacta a tu pregunta 🤔\n\nPuedes explorar los temas del menú o hablar directamente con un asesor.',
+          text: 'No encontré una respuesta exacta a tu pregunta \n\nPuedes explorar los temas del menú o hablar directamente con un asesor.',
           showContactOptions: true,
           hasMainMenu: true,
         });
@@ -293,23 +293,37 @@ const ChatBot = () => {
   // ─── JSX principal ─────────────────────────────────────────────────────────
   return (
     <>
-      {/* Botón flotante */}
-      <button
-        className="chatbot-toggle-btn"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Abrir chat de soporte"
-        aria-expanded={isOpen}
-        title="Chat de soporte - HomeLife"
-      >
-        <span className="chatbot-icon">
-          {isOpen ? '✕' : (
-            <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      {/* Widget de ayuda flotante */}
+      {!isOpen && (
+        <button
+          className="chatbot-help-widget"
+          onClick={() => setIsOpen(true)}
+          aria-label="Abrir chat de soporte"
+          title="Abrir chat - HomeLife"
+        >
+          <div className="chatbot-help-icon-box">
+            <svg className="chatbot-help-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
-          )}
-        </span>
-        {!isOpen && <span className="chatbot-badge">?</span>}
-      </button>
+          </div>
+          <div className="chatbot-help-content">
+            <h3 className="chatbot-help-title">¿Necesitas ayuda?</h3>
+            <p className="chatbot-help-subtitle">Chatea con tu asistente</p>
+          </div>
+        </button>
+      )}
+
+      {/* Botón flotante de cerrar (visible solo cuando chat está abierto) */}
+      {isOpen && (
+        <button
+          className="chatbot-close-floating"
+          onClick={() => setIsOpen(false)}
+          aria-label="Cerrar chat de soporte"
+          title="Cerrar chat"
+        >
+          ✕
+        </button>
+      )}
 
       {/* Modal del chat */}
       {isOpen && (
@@ -317,7 +331,7 @@ const ChatBot = () => {
           {/* Header */}
           <div className="chatbot-header">
             <div className="chatbot-header-content">
-              <h3>HomeLife Asistente</h3>
+              <h3>Homi</h3>
               <p className="chatbot-status">Respuestas instantáneas • {faqDatabase.length} temas</p>
             </div>
             <button
@@ -336,7 +350,7 @@ const ChatBot = () => {
                 key={message.id}
                 className={`chatbot-message ${message.type === 'user' ? 'user-message' : 'bot-message'}`}
               >
-                {message.type === 'bot' && <div className="chatbot-avatar">🏥</div>}
+                {message.type === 'bot' && <div className="chatbot-avatar">H</div>}
 
                 <div className="chatbot-message-content">
                   <div className="chatbot-message-text">{message.text}</div>
@@ -353,7 +367,7 @@ const ChatBot = () => {
                       className="chatbot-nav-btn"
                       onClick={() => handleNavigation(message.navigation.link)}
                     >
-                      🔗 {message.navigation.label}
+                       {message.navigation.label}
                     </button>
                   )}
 
@@ -364,7 +378,7 @@ const ChatBot = () => {
                   {message.showContactOptions && (
                     <div className="chatbot-contact-options">
                       <button className="chatbot-whatsapp-btn" onClick={handleWhatsAppContact}>
-                        💬 Contactar por WhatsApp
+                         Contactar por WhatsApp
                       </button>
                     </div>
                   )}
@@ -382,7 +396,7 @@ const ChatBot = () => {
             {/* Loading */}
             {isLoading && (
               <div className="chatbot-message bot-message">
-                <div className="chatbot-avatar">🏥</div>
+                <div className="chatbot-avatar">H</div>
                 <div className="chatbot-loading">
                   <span></span><span></span><span></span>
                 </div>

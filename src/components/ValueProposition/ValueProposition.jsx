@@ -10,8 +10,8 @@ const propositions = [
         <path d="M9 12l2 2 4-4" />
       </svg>
     ),
-    title: 'Certificación INVIMA',
-    description: 'Todos nuestros productos cuentan con registro sanitario INVIMA vigente y verificable.',
+    title: 'CERTIFICACIONES',
+    description: 'Nuestros productos cuentan con registro sanitario Invima vigente y recomendaciones por asociaciones de alto reconocimiento ACD  y FCC.  ISO 13485',
   },
   {
     id: 2,
@@ -21,32 +21,28 @@ const propositions = [
         <polyline points="22 4 12 14.01 9 11.01" />
       </svg>
     ),
-    title: 'Alta Calidad',
-    description: 'Equipos fabricados con los más altos estándares de precisión y durabilidad.',
+    title: 'ALTA CALIDAD ',
+    description: 'Equipos fabricados con los mas altos estándares internacionales, de precisión, calidad e innovación tecnológica.',
   },
   {
     id: 3,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M20 6L9 17l-5-5" />
-        <circle cx="12" cy="12" r="10" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
       </svg>
     ),
-    title: '2 Años de Garantía',
+    title: 'GARANTIA',
     description: 'Garantía extendida y soporte técnico especializado durante toda la vida del producto.',
   },
   {
     id: 4,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
     ),
-    title: 'Asesoría de Expertos',
-    description: 'Profesionales de la salud te guían en la elección del equipo adecuado para ti.',
+    title: 'EXCELENCIA EN SERVICIO ',
+    description: 'Respaldo y acompañamiento profesional personalizado en todo el proceso de venta, postventa y atención de PQRS.',
   },
 ];
 

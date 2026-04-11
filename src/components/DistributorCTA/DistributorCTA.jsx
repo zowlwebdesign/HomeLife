@@ -4,10 +4,10 @@ import './DistributorCTA.css';
 
 const DistributorCTA = () => {
   const benefits = [
-    { icon: '📈', text: 'Altos márgenes de ganancia' },
-    { icon: '🚚', text: 'Logística y soporte incluido' },
-    { icon: '🏆', text: 'Marca reconocida' },
-    { icon: '📦', text: 'Catálogo completo' },
+    { icon: '', text: 'Altos márgenes y costos competitivos' },
+    { icon: '', text: 'Marca de alto reconocimiento' },
+    { icon: '', text: 'Cobertura nacional garantizada' },
+    { icon: '', text: 'Calidad e Innovación constante' },
   ];
 
   return (
@@ -38,7 +38,7 @@ const DistributorCTA = () => {
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </Link>
-            <Link to="/contacto" className="distributor-cta-button secondary">
+            <Link to="https://wa.me/573052028019" className="distributor-cta-button secondary" target='_blank' rel="noopener noreferrer">
               Contactar asesor
             </Link>
           </div>
@@ -50,12 +50,12 @@ const DistributorCTA = () => {
             <span className="stat-label">Distribuidores activos</span>
           </div>
           <div className="stat-card">
-            <span className="stat-number">25</span>
-            <span className="stat-label">Departamentos</span>
+            <span className="stat-number">#1</span>
+            <span className="stat-label">Ventas de la categoría</span>
           </div>
           <div className="stat-card">
-            <span className="stat-number">98%</span>
-            <span className="stat-label">Satisfacción</span>
+            <span className="stat-number">99%</span>
+            <span className="stat-label">Calificación de satisfacción</span>
           </div>
         </div>
       </div>

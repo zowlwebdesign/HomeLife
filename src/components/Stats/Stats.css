@@ -1,9 +1,26 @@
 .stats-section {
   padding: 40px 20px 80px;
-  background: linear-gradient(180deg, rgba(15,31,53,0.3) 0%, rgba(5,10,20,0.5) 100%);
+  background: linear-gradient(180deg, 
+    var(--deep-space) 0%,
+    rgba(15, 31, 53, 0.8) 40%,
+    rgba(15, 31, 53, 0.8) 60%,
+    var(--deep-space) 100%);
   border-top: 1px solid var(--glass-border);
   border-bottom: 1px solid var(--glass-border);
   width: 100%;
+  position: relative;
+}
+
+.stats-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.06) 0%,
+    rgba(0, 217, 217, 0.02) 30%,
+    transparent 60%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .stats-container {
@@ -17,11 +34,32 @@
 .stat-item {
   text-align: center;
   padding: 40px 20px;
-  background: var(--glass-bg);
+  background: linear-gradient(135deg,
+    rgba(15, 31, 53, 0.8) 90%,
+    rgba(10, 22, 40, 0.8) 100%);
   backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
   transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.1) 0%,
+    rgba(0, 217, 217, 0.03) 40%,
+    transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stat-item > * {
+  position: relative;
+  z-index: 1;
 }
 
 .stat-item:hover {

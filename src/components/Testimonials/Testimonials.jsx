@@ -52,16 +52,11 @@ const Testimonials = () => {
         <div className="testimonials-grid">
           {testimonials.map((testimonial) => (
             <div key={testimonial.id} className="testimonial-card">
-              <div className="testimonial-rating">
-                {'★'.repeat(testimonial.rating)}
-                {'☆'.repeat(5 - testimonial.rating)}
-              </div>
               <p className="testimonial-text">"{testimonial.text}"</p>
               <div className="testimonial-author">
-                <img src={testimonial.avatar} alt={testimonial.name} className="testimonial-avatar" />
                 <div className="testimonial-info">
                   <h4>{testimonial.name}</h4>
-                  <span>Vía {testimonial.source}</span>
+                  <span>{testimonial.source}</span>
                 </div>
               </div>
             </div>

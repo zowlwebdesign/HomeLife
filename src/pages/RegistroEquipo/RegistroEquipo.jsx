@@ -91,7 +91,7 @@ const RegistroEquipo = () => {
   return (
     <div className="registro-page">
       <div className="registro-header">
-        <h1>Registra tu equipo</h1>
+        <h1>Registra tu dispositivo</h1>
         <p>Completa el formulario para activar tu garantía y recibir soporte personalizado</p>
       </div>
 
@@ -104,7 +104,7 @@ const RegistroEquipo = () => {
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
               <h2>¡Registro exitoso!</h2>
-              <p>Gracias por registrar tu equipo. Hemos enviado un correo de confirmación con los detalles.</p>
+              <p>Gracias por registrar tu dispositivo. Hemos enviado un correo de confirmación con los detalles.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="registro-form">
@@ -344,18 +344,11 @@ const RegistroEquipo = () => {
 
         <div className="registro-info">
           <div className="info-card">
-            <h3>¿Por qué registrar tu equipo?</h3>
+            <h3>¿Por qué registrar tu dispositivo?</h3>
             <ul>
-              <li>✓ Activa tu garantía de 2 años</li>
-              <li>✓ Recibe notificaciones de actualizaciones</li>
-              <li>✓ Soporte técnico prioritario</li>
-              <li>✓ Ofertas exclusivas para clientes registrados</li>
+              <li>✓ Activa tu garantía extendida</li>
+              <li>✓ Facilita el soporte técnico</li>
             </ul>
-          </div>
-          <div className="info-card">
-            <h3>¿Ya tienes una cuenta?</h3>
-            <p>Inicia sesión para autocompletar tus datos y ver el historial de tus equipos.</p>
-            <a href="/cuenta" className="info-link">Iniciar sesión</a>
           </div>
           <div className="info-card">
             <h3>¿Necesitas ayuda?</h3>

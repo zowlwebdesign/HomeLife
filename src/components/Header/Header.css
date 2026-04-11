@@ -11,7 +11,7 @@
 .header-top {
   position: relative;
   z-index: 10;
-  background: rgba(5, 10, 20, 0.8);
+  background: var(--deep-space);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--glass-border);
@@ -21,7 +21,7 @@
 
 .site-header.scrolled .header-top {
   padding: 8px 0;
-  background: rgba(5, 10, 20, 0.95);
+  background: var(--deep-space);
 }
 
 .header-container {
@@ -311,7 +311,7 @@
 .main-nav {
   position: relative;
   z-index: 5;
-  background: rgba(5, 10, 20, 0.6);
+  background: var(--deep-space);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--glass-border);
 }

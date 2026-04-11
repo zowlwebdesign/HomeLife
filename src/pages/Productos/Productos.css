@@ -3,24 +3,44 @@
   padding: 40px 20px;
   max-width: 1400px;
   margin: 0 auto;
+  position: relative;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(0, 50, 80, 0.08) 50%,
+    transparent 100%);
+}
+
+.productos-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.06) 0%,
+    rgba(0, 217, 217, 0.02) 25%,
+    transparent 50%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .productos-container {
   display: grid;
   grid-template-columns: 280px 1fr;
   gap: 40px;
+  position: relative;
+  z-index: 1;
 }
 
-/* Sidebar */
 .filters-sidebar {
-  background: var(--glass-bg);
+  background: linear-gradient(135deg,
+    rgba(15, 31, 53, 0.7) 0%,
+    rgba(15, 31, 53, 0.5) 50%,
+    rgba(10, 22, 40, 0.7) 100%);
   backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
   padding: 24px;
   height: fit-content;
-  position: sticky;
-  top: 140px;
+  top: 20px;
 }
 
 .filters-header {

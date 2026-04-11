@@ -1,9 +1,26 @@
 .distributor-cta-section {
   padding: 120px 20px;
-  background: linear-gradient(135deg, var(--deep-space) 0%, var(--navy-900) 100%);
+  background: linear-gradient(135deg, 
+    var(--deep-space) 0%, 
+    var(--navy-900) 35%,
+    rgba(0, 50, 80, 0.2) 50%,
+    var(--navy-900) 65%,
+    var(--deep-space) 100%);
   position: relative;
   overflow: hidden;
   isolation: isolate;
+}
+
+.distributor-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(0, 217, 217, 0.1) 0%,
+    rgba(0, 217, 217, 0.03) 30%,
+    transparent 65%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Formas decorativas de fondo */
