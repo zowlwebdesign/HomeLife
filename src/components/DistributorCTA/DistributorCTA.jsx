@@ -46,12 +46,12 @@ const DistributorCTA = () => {
 
         <div className="distributor-cta-stats">
           <div className="stat-card">
-            <span className="stat-number">150+</span>
-            <span className="stat-label">Distribuidores activos</span>
+            <span className="stat-number">1000</span>
+            <span className="stat-label">Puntos de venta</span>
           </div>
           <div className="stat-card">
             <span className="stat-number">#1</span>
-            <span className="stat-label">Ventas de la categoría</span>
+            <span className="stat-label">En ventas de la categoría</span>
           </div>
           <div className="stat-card">
             <span className="stat-number">99%</span>

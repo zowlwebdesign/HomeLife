@@ -76,13 +76,13 @@ const Header = () => {
       <div className="header-top">
         <div className="header-container">
           <Link to="/" className="brand">
-            <img src="/HomeLife_logo.png" alt="HomeLife Logo" className="brand-icon" style={{ height: '40px', width: 'auto' }} />
+            <img src="/HomeLife_logo.png" alt="HomeLife Logo" className="brand-icon" />
           </Link>
 
           <div className="header-actions">
             {/* Search Bar */}
-            <form 
-              className={`header-search-form ${isSearchOpen ? 'open' : ''}`} 
+            <form
+              className={`header-search-form ${isSearchOpen ? 'open' : ''}`}
               onSubmit={handleSearchSubmit}
               onBlur={(e) => {
                 // Si el foco se sale completamente del formulario, lo cerramos
@@ -91,9 +91,9 @@ const Header = () => {
                 }
               }}
             >
-              <button 
-                type="button" 
-                className="icon-btn search-toggle-btn" 
+              <button
+                type="button"
+                className="icon-btn search-toggle-btn"
                 onClick={handleSearchToggle}
                 title="Buscar productos"
               >
@@ -161,8 +161,8 @@ const Header = () => {
             </Link>
 
             {/* Hamburger Menu Button */}
-            <button 
-              className="icon-btn mobile-menu-btn" 
+            <button
+              className="icon-btn mobile-menu-btn"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="24" height="24">
@@ -298,7 +298,7 @@ const Header = () => {
             Carrito
             {cartCount > 0 && <span className="mobile-cart-badge">{cartCount}</span>}
           </Link>
-          
+
           <div className="mobile-trust-badges">
             <div className="trust-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

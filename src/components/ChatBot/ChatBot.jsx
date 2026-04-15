@@ -6,21 +6,35 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { faqDatabase, CONTACT_INFO } from '../../data/faqChatbot';
+import { useProducts } from '../../context/ProductsContext';
 import './ChatBot.css';
 
 // ─── Mapa de menú principal ───────────────────────────────────────────────────
+const WHATSAPP_SALES = 'https://wa.me/573052028019';
+const WHATSAPP_SUPPORT = 'https://wa.me/573168811431';
+const REGISTER_LINK = '/registra-tu-equipo';
+const DISTRIBUTOR_LINK = '/distribuidores';
+
 const MAIN_MENU = [
-  { label: 'Productos',        section: 'productos' },
-  { label: 'Comprar / Pagar',  section: 'compra-pago' },
-  { label: 'Garantía',         section: 'garantía-soporte' },
-  { label: 'Mi Cuenta',        section: 'cuenta-auth' },
-  { label: 'Pedidos y Envío',  section: 'compra-pago',             filter: 'envío' },
-  { label: 'Mantenimiento',    section: 'cuidado-uso' },
-  { label: 'Distribuidores',   section: 'negocio-distribuidores' },
-  { label: 'Registrar Equipo', section: 'registro-equipo' },
-  { label: 'Blog',             section: 'blog-info' },
-  { label: 'Políticas',        section: 'políticas-legal' },
-  { label: 'Contactar',        action: 'whatsapp' },
+  { label: 'Ventas de productos', action: 'whatsapp-sales' },
+  { label: 'Fichas técnicas', action: 'technical-sheets' },
+  { label: 'Registrar mi equipo', action: 'register' },
+  { label: 'Servicio técnico', action: 'whatsapp-support' },
+  { label: 'Atención al cliente', action: 'whatsapp-support' },
+  { label: 'Ser distribuidor', action: 'distributor' },
+  { label: 'Ver más opciones', action: 'more-options' },
+];
+
+const SECONDARY_MENU = [
+  { label: 'Productos', section: 'productos' },
+  { label: 'Comprar / Pagar', section: 'compra-pago' },
+  { label: 'Garantía', section: 'garantía-soporte' },
+  { label: 'Mi Cuenta', section: 'cuenta-auth' },
+  { label: 'Pedidos y Envío', section: 'compra-pago', filter: 'envío' },
+  { label: 'Mantenimiento', section: 'cuidado-uso' },
+  { label: 'Blog', section: 'blog-info' },
+  { label: 'Políticas', section: 'políticas-legal' },
+  { label: 'Contactar', action: 'whatsapp-support' },
 ];
 
 // Normaliza texto eliminando acentos y pasando a minúsculas
@@ -41,11 +55,12 @@ const STOPWORDS = new Set([
 
 const ChatBot = () => {
   const navigate = useNavigate();
+  const { productos } = useProducts();
 
   const makeWelcome = () => ({
     id: 1,
     type: 'bot',
-    text: '¡Hola! Soy Homi, el asistente virtual de HomeLife\n\n¿En qué te puedo ayudar hoy?',
+    text: '¡Bienvenido! 👋 Soy Homi, tu asistente virtual inteligente de HomeLife.\n\nEstoy aquí para ayudarte a conectar tu salud con la tecnología.\n\nPara ayudarte mejor, selecciona una de las siguientes opciones 👇',
     timestamp: new Date(),
     hasMainMenu: true,
   });
@@ -168,8 +183,108 @@ const ChatBot = () => {
 
   // ─── Manejar clic en menú principal ───────────────────────────────────────
   const handleMenuClick = (item) => {
-    if (item.action === 'whatsapp') {
-      handleWhatsAppContact();
+    if (item.action === 'whatsapp-sales') {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+      ]);
+      const msg = encodeURIComponent('Hola, estoy interesado en adquirir un producto HomeLife. ¿Me pueden ayudar?');
+      window.open(`${WHATSAPP_SALES}?text=${msg}`, '_blank');
+      return;
+    }
+    if (item.action === 'whatsapp-support') {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+      ]);
+      const msg = encodeURIComponent('Hola, necesito asistencia con un producto HomeLife.');
+      window.open(`${WHATSAPP_SUPPORT}?text=${msg}`, '_blank');
+      return;
+    }
+    if (item.action === 'register') {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+      ]);
+      setIsLoading(true);
+      setTimeout(() => {
+        setIsLoading(false);
+        pushBotMessage({
+          text: '✅ ¡Claro que sí!\n\nEstamos listos para ayudarte a registrar tu equipo de manera rápida y segura.\n\n🔗 Haz clic en el botón de abajo para realizar el registro:',
+          navigation: { link: REGISTER_LINK, label: '📋 Registrar mi Equipo' },
+          showBackMenu: true,
+        });
+      }, 300);
+      return;
+    }
+    if (item.action === 'more-options') {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+      ]);
+      setIsLoading(true);
+      setTimeout(() => {
+        setIsLoading(false);
+        pushBotMessage({
+          text: 'Aquí tienes más temas en los que puedo ayudarte:',
+          hasSecondaryMenu: true,
+          showBackMenu: true,
+        });
+      }, 300);
+      return;
+    }
+    if (item.action === 'distributor') {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+      ]);
+      setIsLoading(true);
+      setTimeout(() => {
+        setIsLoading(false);
+        pushBotMessage({
+          text: '🤝 ¡Excelente decisión!\n\nConoce nuestro programa de distribuidores y únete a la red HomeLife.',
+          navigation: { link: DISTRIBUTOR_LINK, label: '🤝 Ver Programa de Distribuidores' },
+          showBackMenu: true,
+        });
+      }, 300);
+      return;
+    }
+    if (item.action === 'technical-sheets') {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+      ]);
+      setIsLoading(true);
+      setTimeout(() => {
+        setIsLoading(false);
+        pushBotMessage({
+          text: 'Por favor, selecciona el producto para ver su ficha técnica correspondiente:',
+          hasProductList: true,
+          showBackMenu: true,
+        });
+      }, 300);
+      return;
+    }
+    setMessages(prev => [
+      ...prev,
+      { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+    ]);
+    setIsLoading(true);
+    setTimeout(() => {
+      setIsLoading(false);
+      showSection(item.section, item.filter || null, item.label);
+    }, 300);
+  };
+
+  // ─── Manejar clic en menú secundario ─────────────────────────────────
+  const handleSecondaryMenuClick = (item) => {
+    if (item.action === 'whatsapp-support') {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now(), type: 'user', text: item.label, timestamp: new Date() },
+      ]);
+      const msg = encodeURIComponent('Hola, necesito asistencia con un producto HomeLife.');
+      window.open(`${WHATSAPP_SUPPORT}?text=${msg}`, '_blank');
       return;
     }
     setMessages(prev => [
@@ -223,7 +338,9 @@ const ChatBot = () => {
     if (url === '#chatbot-contact') {
       handleWhatsAppContact();
     } else {
-      navigate(url);
+      // Separar la ruta del hash si lo tiene
+      const [path, hash] = url.split('#');
+      navigate(path, { state: { scrollTo: hash || null } });
       setIsOpen(false);
     }
   };
@@ -267,6 +384,50 @@ const ChatBot = () => {
       ))}
     </div>
   );
+
+  // ─── Render del menú secundario (opciones anteriores) ────────────────────
+  const renderSecondaryMenu = () => (
+    <div className="chatbot-menu-grid">
+      {SECONDARY_MENU.map((item, idx) => (
+        <button
+          key={idx}
+          className="chatbot-menu-item"
+          onClick={() => handleSecondaryMenuClick(item)}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+  );
+
+  // ─── Render de Lista de Productos (Fichas Técnicas) ──────────────────────
+  const renderProductList = () => {
+    if (!productos || productos.length === 0) {
+      return <div className="chatbot-loading" style={{ marginTop: '10px' }}><span></span><span></span><span></span></div>;
+    }
+    
+    return (
+      <div className="chatbot-menu-grid chatbot-products-list" style={{ maxHeight: '250px', overflowY: 'auto', gap: '8px', paddingRight: '5px' }}>
+        {productos.map(p => (
+          <button
+            key={p.id}
+            className="chatbot-menu-item"
+            style={{ textAlign: 'left', display: 'flex', alignItems: 'center', gap: '8px', padding: '8px' }}
+            onClick={() => handleNavigation(`/producto/${p.slug || p.id}#ficha-tecnica`)}
+          >
+            {p.images && p.images.length > 0 && (
+              <img 
+                src={p.images[0]} 
+                alt={p.name} 
+                style={{ width: '32px', height: '32px', objectFit: 'cover', borderRadius: '4px', flexShrink: 0 }} 
+              />
+            )}
+            <span style={{flex: 1, fontSize: '0.85rem', lineHeight: '1.2'}}>{p.name}</span>
+          </button>
+        ))}
+      </div>
+    );
+  };
 
   // ─── Render de FAQs relacionados ──────────────────────────────────────────
   const renderRelated = (section) => {
@@ -361,13 +522,19 @@ const ChatBot = () => {
                   {/* Menú principal */}
                   {message.hasMainMenu && renderMainMenu()}
 
+                  {/* Menú secundario (más opciones) */}
+                  {message.hasSecondaryMenu && renderSecondaryMenu()}
+
+                  {/* Lista de productos para fichas técnicas */}
+                  {message.hasProductList && renderProductList()}
+
                   {/* Botón de navegación */}
                   {message.navigation && (
                     <button
                       className="chatbot-nav-btn"
                       onClick={() => handleNavigation(message.navigation.link)}
                     >
-                       {message.navigation.label}
+                      {message.navigation.label}
                     </button>
                   )}
 
@@ -378,7 +545,7 @@ const ChatBot = () => {
                   {message.showContactOptions && (
                     <div className="chatbot-contact-options">
                       <button className="chatbot-whatsapp-btn" onClick={handleWhatsAppContact}>
-                         Contactar por WhatsApp
+                        Contactar por WhatsApp
                       </button>
                     </div>
                   )}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useProducts } from '../../context/ProductsContext';
 import { useCart } from '../../context/CartContext';
 import ProductCard from '../../components/ProductCard/ProductCard';
@@ -9,6 +9,7 @@ import './ProductoDetalle.css';
 const ProductoDetalle = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const { addToCart, isCartLoading } = useCart();
   const { obtenerProductoPorId, obtenerProductosPorIds, productos } = useProducts();
 
@@ -64,6 +65,22 @@ const ProductoDetalle = () => {
 
     cargarProducto();
   }, [id, navigate, obtenerProductoPorId, obtenerProductosPorIds, productos]);
+
+  useEffect(() => {
+    const scrollTarget = location.state?.scrollTo;
+    if (!loading && product && scrollTarget) {
+      // Aumentamos el timeout para asegurar que React haya pintado el DOM completo
+      const timer = setTimeout(() => {
+        const element = document.getElementById(scrollTarget);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          element.classList.add('highlight-flash');
+          setTimeout(() => element.classList.remove('highlight-flash'), 2000);
+        }
+      }, 600);
+      return () => clearTimeout(timer);
+    }
+  }, [loading, product, location.state]);
 
   if (loading) {
     return (
@@ -305,7 +322,7 @@ const ProductoDetalle = () => {
             />
 
             {product.techSheetPdf && (
-              <div className="product-techsheet">
+              <div className="product-techsheet" id="ficha-tecnica">
                 <h3 className="features-title" style={{ marginTop: '20px' }}>Ficha técnica</h3>
                 <a className="techsheet-btn" href={product.techSheetPdf} target="_blank" rel="noopener noreferrer">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

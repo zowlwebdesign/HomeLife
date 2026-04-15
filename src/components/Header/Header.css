@@ -12,10 +12,10 @@
   position: relative;
   z-index: 10;
   background: var(--deep-space);
+  padding: 12px 0;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--glass-border);
-  padding: 12px 0;
   transition: all var(--transition-smooth);
 }
 
@@ -43,8 +43,8 @@
 }
 
 .brand-icon {
-  width: 42px;
-  height: 42px;
+  width: auto;
+  height: 35px;
   color: var(--cyan-400);
   filter: drop-shadow(0 0 20px rgba(0, 217, 217, 0.5));
 }

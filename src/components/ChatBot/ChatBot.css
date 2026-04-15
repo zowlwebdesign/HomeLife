@@ -834,28 +834,30 @@
 
 @media (max-width: 480px) {
   .chatbot-help-widget {
-    width: calc(100vw - 32px);
-    max-width: calc(100vw - 32px);
-    padding: 12px 14px;
-    gap: 12px;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    bottom: 20px;
+    right: 20px;
   }
 
   .chatbot-help-icon-box {
-    width: 44px;
-    height: 44px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 217, 217, 0.3);
   }
 
   .chatbot-help-icon {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
 
-  .chatbot-help-title {
-    font-size: 14px;
-  }
-
-  .chatbot-help-subtitle {
-    font-size: 11px;
+  .chatbot-help-content {
+    display: none;
   }
 
   .chatbot-container {

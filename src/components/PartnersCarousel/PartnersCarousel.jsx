@@ -7,12 +7,13 @@ const partners = [
   { id: 2, name: 'Farmatodo', logo: '/partners/farmatodo.png' },
   { id: 3, name: 'Locatel', logo: '/partners/locatel.png' },
   { id: 4, name: 'Health Company', logo: '/partners/health-company.png' },
-  { id: 5, name: 'Amanecer Médico', logo: '/partners/amanecer-medico.png' },
   { id: 6, name: 'Tecnomédica', logo: '/partners/tecnomedica.png' },
   { id: 7, name: 'Líneas Hospitalarias', logo: '/partners/lineas-hospitalarias.png' },
   { id: 8, name: 'Pepe Ganga', logo: '/partners/pepeganga.png' },
-  { id: 9, name: 'La Rebaja', logo: '/partners/larebaja.png' },
-  { id: 10, name: 'Colsubsidio', logo: '/partners/colsubsidio.png' },
+  { id: 10, name: 'habib', logo: '/partners/habib-droguerias-y-dermocosmetica.png' },
+  { id: 11, name: 'ortopedicos', logo: '/partners/ortopedicosfuturo.png' },
+  { id: 12, name: 'paguemenos', logo: '/partners/paguemenos.png' },
+  { id: 13, name: 'pasteur', logo: '/partners/pasteur.png' },
 ];
 
 const PartnersCarousel = () => {
