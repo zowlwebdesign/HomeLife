@@ -26,13 +26,13 @@ const PartnersCarousel = () => {
             {/* Primera copia de logos */}
             {partners.map((partner) => (
               <div key={partner.id} className="partner-item">
-                <img src={partner.logo} alt={partner.name} />
+                <img src={`${partner.logo}?v=2`} alt={partner.name} loading="lazy" />
               </div>
             ))}
             {/* Segunda copia para efecto infinito */}
             {partners.map((partner) => (
               <div key={`dup-${partner.id}`} className="partner-item">
-                <img src={partner.logo} alt={partner.name} />
+                <img src={`${partner.logo}?v=2`} alt={partner.name} loading="lazy" />
               </div>
             ))}
           </div>

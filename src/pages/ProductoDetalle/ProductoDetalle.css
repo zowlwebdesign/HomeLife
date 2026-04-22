@@ -682,6 +682,13 @@
     justify-content: space-between;
   }
 
+  .add-to-cart-btn-large {
+    height: 64px;
+    width: 100%;
+    padding: 16px;
+    font-size: 1.2rem;
+  }
+
   .tabs-nav {
     flex-direction: column;
     border-bottom: none;
@@ -728,5 +735,13 @@
   .breadcrumb {
     display: none;
   }
-}@ k e y f r a m e s   f l a s h H i g h l i g h t   {   0 % ,   1 0 0 %   {   b a c k g r o u n d - c o l o r :   t r a n s p a r e n t ;   }   5 0 %   {   b a c k g r o u n d - c o l o r :   r g b a ( 2 5 5 ,   2 3 5 ,   5 9 ,   0 . 3 ) ;   }   }   . h i g h l i g h t - f l a s h   {   a n i m a t i o n :   f l a s h H i g h l i g h t   1 s   e a s e - i n - o u t   2 ;   b o r d e r - r a d i u s :   8 p x ;   }  
- 
+}
+
+@keyframes flashHighlight { 
+  0%, 100% { background-color: transparent; } 
+  50% { background-color: rgba(255, 235, 59, 0.3); } 
+} 
+.highlight-flash { 
+  animation: flashHighlight 1s ease-in-out 2; 
+  border-radius: 8px; 
+}

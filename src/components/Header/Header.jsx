@@ -76,7 +76,7 @@ const Header = () => {
       <div className="header-top">
         <div className="header-container">
           <Link to="/" className="brand">
-            <img src="/HomeLife_logo.png" alt="HomeLife Logo" className="brand-icon" />
+            <img src="/HomeLife_logo.png?v=2" alt="HomeLife Logo" className="brand-icon" />
           </Link>
 
           <div className="header-actions">

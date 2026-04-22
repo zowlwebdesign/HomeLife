@@ -110,12 +110,14 @@ const ProductoDetalle = () => {
   const increaseQuantity = () => {
     if (quantity < product.stock) {
       setQuantity(prev => prev + 1);
+      setAddedToCart(false);
     }
   };
 
   const decreaseQuantity = () => {
     if (quantity > 1) {
       setQuantity(prev => prev - 1);
+      setAddedToCart(false);
     }
   };
 
@@ -137,6 +139,12 @@ const ProductoDetalle = () => {
 
     if (product.inStock) {
       setSelectionError(false);
+
+      if (addedToCart && window.innerWidth <= 768) {
+        navigate('/carrito');
+        return;
+      }
+
       // Clonar el producto para añadir los atributos seleccionados al item del carrito
       const productWithSelection = {
         ...product,
@@ -146,7 +154,9 @@ const ProductoDetalle = () => {
       const success = await addToCart(product.id, quantity, productWithSelection);
       if (success) {
         setAddedToCart(true);
-        setTimeout(() => setAddedToCart(false), 2000);
+        if (window.innerWidth > 768) {
+          setTimeout(() => setAddedToCart(false), 2000);
+        }
       }
     }
   };
@@ -157,6 +167,7 @@ const ProductoDetalle = () => {
       [attrName]: optionName
     }));
     setSelectionError(false);
+    setAddedToCart(false);
   };
 
   const savings = product.originalPrice ? product.originalPrice - product.price : 0;
@@ -296,7 +307,7 @@ const ProductoDetalle = () => {
                   <circle cx="20" cy="21" r="1"></circle>
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
-                {isCartLoading ? 'Agregando...' : addedToCart ? '¡Agregado! ✓' : product.inStock ? 'Agregar al Carrito' : 'Agotado'}
+                {isCartLoading ? 'Agregando...' : addedToCart ? (window.innerWidth <= 768 ? 'Ver carrito' : '¡Agregado! ✓') : product.inStock ? 'Agregar al Carrito' : 'Agotado'}
               </button>
             </div>
 

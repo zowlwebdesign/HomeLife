@@ -405,7 +405,7 @@ const ChatBot = () => {
     if (!productos || productos.length === 0) {
       return <div className="chatbot-loading" style={{ marginTop: '10px' }}><span></span><span></span><span></span></div>;
     }
-    
+
     return (
       <div className="chatbot-menu-grid chatbot-products-list" style={{ maxHeight: '250px', overflowY: 'auto', gap: '8px', paddingRight: '5px' }}>
         {productos.map(p => (
@@ -416,13 +416,13 @@ const ChatBot = () => {
             onClick={() => handleNavigation(`/producto/${p.slug || p.id}#ficha-tecnica`)}
           >
             {p.images && p.images.length > 0 && (
-              <img 
-                src={p.images[0]} 
-                alt={p.name} 
-                style={{ width: '32px', height: '32px', objectFit: 'cover', borderRadius: '4px', flexShrink: 0 }} 
+              <img
+                src={p.images[0]}
+                alt={p.name}
+                style={{ width: '32px', height: '32px', objectFit: 'cover', borderRadius: '4px', flexShrink: 0 }}
               />
             )}
-            <span style={{flex: 1, fontSize: '0.85rem', lineHeight: '1.2'}}>{p.name}</span>
+            <span style={{ flex: 1, fontSize: '0.85rem', lineHeight: '1.2' }}>{p.name}</span>
           </button>
         ))}
       </div>
