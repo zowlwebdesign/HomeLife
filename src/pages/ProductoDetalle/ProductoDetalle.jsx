@@ -233,6 +233,28 @@ const ProductoDetalle = () => {
             <div className="product-category-badge">{product.category}</div>
             <h1 className="product-detail-title">{product.name}</h1>
 
+            {!product.inStock && (
+              <div className="out-of-stock-alert" style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                background: 'rgba(211, 47, 47, 0.1)',
+                borderLeft: '4px solid #d32f2f',
+                padding: '12px 16px',
+                color: '#ff5252',
+                borderRadius: '0 var(--radius-md) var(--radius-md) 0',
+                marginBottom: '20px',
+                fontWeight: '600'
+              }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>Este producto se encuentra temporalmente agotado.</span>
+              </div>
+            )}
+
             {product.reviewCount > 0 && (
               <div className="product-detail-rating">
                 <div className="rating-stars">

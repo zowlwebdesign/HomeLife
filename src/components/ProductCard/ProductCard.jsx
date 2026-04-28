@@ -30,6 +30,9 @@ const ProductCard = ({ product }) => {
   return (
     <article className="product-card" onClick={() => navigate(`/producto/${product.id}`)} style={{ cursor: 'pointer' }}>
       <div className="card-badges">
+        {!product.inStock && (
+          <span className="badge-out-of-stock">AGOTADO</span>
+        )}
         {product.originalPrice > product.price && (
           <span className="badge-discount">
             -{Math.round((1 - product.price / product.originalPrice) * 100)}%

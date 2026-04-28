@@ -24,7 +24,7 @@ export const fetchProductos = async (page = 1, perPage = 100) => {
     const url = buildStoreApiUrl('/products');
     // Store API: Campos específicos según WP_API.md
     // Nota: 'prices' es un objeto, no 'price,regular_price,sale_price'
-    url.searchParams.append('_fields', 'id,name,categories,prices,images,sku,average_rating,rating_count');
+    url.searchParams.append('_fields', 'id,name,categories,prices,images,sku,average_rating,rating_count,is_in_stock');
     url.searchParams.append('page', page);
     url.searchParams.append('per_page', perPage);
 
@@ -68,7 +68,7 @@ export const fetchProductoDetalle = async (productId) => {
     // Nota: 'prices' es un objeto, no 'price,regular_price,sale_price'
     url.searchParams.append(
       '_fields',
-      'id,name,description,short_description,prices,average_rating,rating_count,categories,images,attributes,related_ids'
+      'id,name,description,short_description,prices,average_rating,rating_count,categories,images,attributes,related_ids,is_in_stock'
     );
 
     const response = await fetch(url.toString());
@@ -112,7 +112,7 @@ export const fetchProductosPorIds = async (productIds) => {
 export const fetchProductosPorCategoria = async (categoryId, page = 1, perPage = 100) => {
   try {
     const url = buildStoreApiUrl('/products');
-    url.searchParams.append('_fields', 'id,name,categories,prices,images,sku,average_rating,rating_count');
+    url.searchParams.append('_fields', 'id,name,categories,prices,images,sku,average_rating,rating_count,is_in_stock');
     // En Store API el parámetro puedre ser "category" pero se verifica con el servidor
     url.searchParams.append('category', categoryId);
     url.searchParams.append('page', page);
@@ -145,7 +145,7 @@ export const fetchProductosPorCategoriaYPrecio = async (
 ) => {
   try {
     const url = buildStoreApiUrl('/products');
-    url.searchParams.append('_fields', 'id,name,categories,prices,images,sku,average_rating,rating_count');
+    url.searchParams.append('_fields', 'id,name,categories,prices,images,sku,average_rating,rating_count,is_in_stock');
     url.searchParams.append('category', categoryId);
     url.searchParams.append('min_price', minPrice);
     url.searchParams.append('max_price', maxPrice);

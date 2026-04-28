@@ -28,6 +28,16 @@
   pointer-events: none;
 }
 
+.badge-out-of-stock {
+  background: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+}
+
 .badge-discount {
   background: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
   color: white;

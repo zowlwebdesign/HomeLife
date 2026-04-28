@@ -45,8 +45,8 @@ export const adaptProduct = (wcProduct, allCategories = []) => {
   const price = salePrice > 0 ? salePrice : regularPrice;
   const discount = regularPrice > price ? Math.round(((regularPrice - price) / regularPrice) * 100) : 0;
 
-  // Stock: ignorar y asumir siempre disponible
-  const inStock = true;
+  // Stock: usar el campo is_in_stock de la API de WC (por defecto a true si no viene)
+  const inStock = wcProduct.is_in_stock !== undefined ? wcProduct.is_in_stock : true;
 
   return {
     id: wcProduct.id.toString(),
@@ -93,8 +93,8 @@ export const adaptProductDetalle = (wcProduct) => {
   const price = salePrice > 0 ? salePrice : regularPrice;
   const discount = regularPrice > price ? Math.round(((regularPrice - price) / regularPrice) * 100) : 0;
 
-  // Stock: ignorar y asumir siempre disponible
-  const inStock = true;
+  // Stock: usar el campo is_in_stock de la API de WC (por defecto a true si no viene)
+  const inStock = wcProduct.is_in_stock !== undefined ? wcProduct.is_in_stock : true;
 
   // Procesar atributos
   // Store API: Los atributos vienen con terms (array de objetos) en lugar de options (array de strings)
