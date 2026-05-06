@@ -22,6 +22,41 @@ const Productos = () => {
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const itemsPerPage = 12;
 
+  const sortedCategorias = useMemo(() => {
+    const categoryOrder = [
+      "glucometria",
+      "tensiometros",
+      "oximetros",
+      "fisioterapia",
+      "termometros",
+      "basculas",
+      "pastilleros",
+      "babylife"
+    ];
+
+    const normalizeStr = (str) => {
+      if (!str) return '';
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    };
+
+    return [...categorias].sort((a, b) => {
+      const normA = normalizeStr(a.name);
+      const normB = normalizeStr(b.name);
+      
+      let indexA = categoryOrder.findIndex(cat => normA.includes(cat) || cat.includes(normA));
+      let indexB = categoryOrder.findIndex(cat => normB.includes(cat) || cat.includes(normB));
+      
+      if (indexA === -1) indexA = categoryOrder.length;
+      if (indexB === -1) indexB = categoryOrder.length;
+      
+      if (indexA === indexB) {
+         return normA.localeCompare(normB);
+      }
+      
+      return indexA - indexB;
+    });
+  }, [categorias]);
+
   const filteredProducts = useMemo(() => {
     let filtered = [...productos];
 
@@ -153,7 +188,7 @@ const Productos = () => {
                 Todas las categorías
                 <span className="count">{productos.length}</span>
               </li>
-              {categorias.map(cat => {
+              {sortedCategorias.map(cat => {
                 const countInCategory = productos.filter(p => p.categoryId === cat.id).length;
                 return (
                   <li

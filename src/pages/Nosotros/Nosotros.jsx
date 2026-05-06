@@ -115,8 +115,8 @@ const Nosotros = () => {
             <div className="historia-texto" dangerouslySetInnerHTML={{ __html: data.historia_texto }} />
           ) : (
             <p className="historia-texto">
-              Desde 2010, HomeLife se ha dedicado a proporcionar equipos médicos de la más alta calidad a hogares, 
-              clínicas y hospitales en toda Colombia. Nacimos con la visión de hacer accesible la tecnología médica 
+              Desde 2010, HomeLife se ha dedicado a proporcionar equipos médicos de la más alta calidad a hogares,
+              clínicas y hospitales en toda Colombia. Nacimos con la visión de hacer accesible la tecnología médica
               de vanguardia para todos, manteniendo los más altos estándares de calidad y certificación INVIMA.
             </p>
           )}
@@ -145,9 +145,9 @@ const Nosotros = () => {
       {/* Certificaciones */}
       <section className="nosotros-certificaciones">
         <div className="container">
-          <h2 className="section-title">Certificaciones y Garantías</h2>
+          <h2 className="section-title">Certificaciones y Avales</h2>
           <p className="certificaciones-intro">
-            Todos nuestros productos cumplen con los más altos estándares de calidad y seguridad
+            Nuestros productos cumplen con estándares de calidad y están respaldados por entidades reconocidas en el sector salud
           </p>
           <div className="certificaciones-grid">
             {certifications.map((cert) => (

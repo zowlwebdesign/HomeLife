@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useProducts } from '../../context/ProductsContext';
 import { useAuth } from '../../context/AuthContext';
@@ -9,6 +10,7 @@ const RegistroEquipo = () => {
   const { register, handleSubmit, formState: { errors }, reset, setValue, watch } = useForm();
   const { productos } = useProducts();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [enviado, setEnviado] = useState(false);
   const [archivo, setArchivo] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -78,7 +80,15 @@ const RegistroEquipo = () => {
       }, 5000);
 
     } catch (err) {
-      setServerError(err.message || 'Error de conexión. Inténtalo de nuevo.');
+      const errorMsg = err.message || '';
+      if (errorMsg.includes('Token') || errorMsg.includes('401') || errorMsg.includes('Unauthorized') || errorMsg.includes('token')) {
+        setServerError('Por seguridad, debes iniciar sesión para registrar tu equipo. Redirigiendo al inicio de sesión...');
+        setTimeout(() => {
+          navigate('/auth');
+        }, 3000);
+      } else {
+        setServerError(errorMsg || 'Error de conexión. Inténtalo de nuevo.');
+      }
     } finally {
       setLoading(false);
     }
@@ -353,7 +363,7 @@ const RegistroEquipo = () => {
           <div className="info-card">
             <h3>¿Necesitas ayuda?</h3>
             <p>Contáctanos directamente:</p>
-            <p><strong>✉️ atencionalcliente@homelife.com</strong></p>
+            <p><strong> atencionalcliente@homelife.com.co</strong></p>
           </div>
         </div>
       </div>

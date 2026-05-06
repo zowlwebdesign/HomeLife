@@ -20,9 +20,39 @@ const Home = () => {
     canonical: 'https://www.homelife.com.co/',
   });
 
-  // Filtrar productos destacados (primeros 6)
+  // Filtrar productos destacados seleccionados manualmente
   const featuredProducts = useMemo(() => {
-    return productos.slice(0, 6);
+    if (!productos || productos.length === 0) return [];
+
+    const targetNames = [
+      "Combo Plus Glucometria",
+      "Tiras para glucometro",
+      "Lancetas para glucometro",
+      "Tensiometro Mediclife",
+      "Electroestimulador",
+      "Pulso Oximetro de dedo Simply II"
+    ];
+
+    const normalizeStr = (str) => {
+      if (!str) return '';
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    };
+
+    const found = [];
+    targetNames.forEach(target => {
+      const normalizedTarget = normalizeStr(target);
+      const matched = productos.find(p => normalizeStr(p.name).includes(normalizedTarget));
+      if (matched && !found.find(f => f.id === matched.id)) {
+        found.push(matched);
+      }
+    });
+
+    if (found.length < 6) {
+      const remaining = productos.filter(p => !found.find(f => f.id === p.id));
+      return [...found, ...remaining].slice(0, 6);
+    }
+
+    return found.slice(0, 6);
   }, [productos]);
 
   return (

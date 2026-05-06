@@ -113,7 +113,7 @@ const Distribuidores = () => {
           <p>El desarrollo de nuestros distribuidores es parte clave de nuestro compromiso, te acompañamos en cada paso para que comercialicen nuestros productos con éxito.</p>
           <div className="contacto-distribuidor">
             <h4>Contacto directo</h4>
-            <p><span>📧</span> ventas@homemedical.com.co</p>
+            <p> ventas@homemedicalgroup.com</p>
           </div>
           <div className="distribuidores-beneficios">
             <h4>Beneficios</h4>
