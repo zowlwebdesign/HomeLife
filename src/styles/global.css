@@ -38,16 +38,16 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: linear-gradient(180deg, 
-    var(--deep-space) 0%,
-    var(--navy-900) 35%,
-    var(--navy-800) 50%,
-    var(--navy-900) 65%,
-    var(--deep-space) 100%),
+  background: linear-gradient(180deg,
+      var(--deep-space) 0%,
+      var(--navy-900) 35%,
+      var(--navy-800) 50%,
+      var(--navy-900) 65%,
+      var(--deep-space) 100%),
     linear-gradient(90deg,
-    var(--navy-900) 0%,
-    var(--navy-800) 50%,
-    var(--navy-900) 100%);
+      var(--navy-900) 0%,
+      var(--navy-800) 50%,
+      var(--navy-900) 100%);
   background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.6;
@@ -65,10 +65,10 @@ body::before {
   width: 150%;
   height: 150%;
   background: radial-gradient(circle at center,
-    rgba(0, 217, 217, 0.12) 0%,
-    rgba(0, 217, 217, 0.06) 20%,
-    rgba(0, 217, 217, 0.02) 40%,
-    transparent 70%);
+      rgba(0, 217, 217, 0.12) 0%,
+      rgba(0, 217, 217, 0.06) 20%,
+      rgba(0, 217, 217, 0.02) 40%,
+      transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -78,16 +78,20 @@ body::before {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--deep-space);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--navy-700);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--cyan-600);
 }
+
 /* Contenedor principal que envuelve todas las páginas */
 .main-content {
   width: 100%;
@@ -98,11 +102,26 @@ body::before {
 
 /* Ajuste para el header fijo: el contenido no debe quedar oculto */
 body {
-  padding-top: 120px; /* Altura aproximada del header */
+  padding-top: 120px;
+  /* Altura aproximada del header */
 }
 
 @media (max-width: 768px) {
   body {
     padding-top: 100px;
+    background-attachment: scroll;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  :root {
+    --glass-bg: rgba(15, 31, 53, 0.95);
   }
 }

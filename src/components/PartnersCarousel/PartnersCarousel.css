@@ -57,11 +57,11 @@
 
 @keyframes scrollPartners {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -100,6 +100,7 @@
     width: 120px;
     height: 70px;
     padding: 10px;
+    background: var(--navy-800);
   }
 
   .partners-track {
