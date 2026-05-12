@@ -104,5 +104,9 @@ body {
 @media (max-width: 768px) {
   body {
     padding-top: 100px;
+    background-attachment: scroll;
+  }
+  body::before {
+    position: absolute; /* Evita repaints en scroll */
   }
 }
